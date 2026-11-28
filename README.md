@@ -158,6 +158,20 @@ har därför `pris: null`:
 De syns på menyn men går inte att beställa. Fyll i priserna så släpps de in
 automatiskt.
 
+### Ringläge eller onlinebeställning
+
+En enda rad styr om gäster beställer på sajten eller ringer in:
+`bestallning.aktiv` i `src/data/restaurang.ts`.
+
+- `false` = **ringläge** (så står det nu). Menyn syns, men det går inte att
+  lägga något i varukorgen eller betala. "Beställ nu" visar telefonnumret,
+  och numret finns i sidhuvudet och längst ned på menyn. Servern avvisar
+  alla ordrar. Texterna om betalning är utbytta i villkor och sidfot.
+- `true` = onlinebeställning med betalning via Stripe, som tidigare.
+
+All kod för kassa, Stripe, kvitton och köksskärm är kvar, så att byta tillbaka
+är en ändring på den raden. Köksskärmen får inga onlineordrar i ringläget.
+
 ### Sökbarhet på Google
 
 Sajten är öppen för sökmotorer. `src/app/robots.ts` och `src/app/sitemap.ts`

@@ -19,6 +19,7 @@ import {
 import { useCart } from "@/lib/cart";
 import { useButik } from "@/lib/butik-klient";
 import { formateraPris } from "@/lib/pengar";
+import { bestallning } from "@/data/restaurang";
 
 const tillbehorEmoji: Record<Tillbehor, string> = { Ris: "🍚", Pommes: "🍟" };
 
@@ -27,6 +28,37 @@ export function RattRad({ ratt }: { ratt: MenuItem }) {
   const { slut } = useButik();
   const arSlut = slut.has(ratt.id);
   const bestallbar = garAttBestalla(ratt) && !arSlut;
+
+  // Ringläge: en rätt är bara en rad på menyn. Inget att trycka på, ingen
+  // varukorg - gästen ringer in.
+  if (!bestallning.aktiv) {
+    return (
+      <li className="flex items-baseline gap-3 border-b border-jb-linje-svag py-4 last:border-b-0">
+        <span className="min-w-0 flex-1">
+          <span className="jb-display block text-lg text-jb-text">
+            {ratt.namn}
+          </span>
+          <span className="mt-0.5 block text-sm text-jb-dampad">
+            {ratt.beskrivning}
+          </span>
+        </span>
+        <span aria-hidden className="jb-ledare hidden h-px flex-1 sm:block" />
+        <span className="shrink-0 text-right">
+          {arSlut ? (
+            <span className="text-xs font-semibold uppercase tracking-wide text-jb-orange">
+              Slut för i dag
+            </span>
+          ) : ratt.pris !== null ? (
+            <span className="text-base tabular-nums text-jb-text">
+              {formateraPris(ratt.pris)}
+            </span>
+          ) : (
+            <span className="text-xs text-jb-dampad">Pris kommer snart</span>
+          )}
+        </span>
+      </li>
+    );
+  }
 
   return (
     <li className="border-b border-jb-linje-svag last:border-b-0">

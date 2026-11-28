@@ -2,6 +2,7 @@ import {
   dagOrdning,
   oppettider,
   restaurang,
+  sokbeskrivning,
   type Veckodag,
 } from "@/data/restaurang";
 
@@ -34,8 +35,7 @@ export function restaurangJsonLd() {
     name: restaurang.namn,
     url: restaurang.url,
     image: `${restaurang.url}/opengraph-image`,
-    description:
-      "Pizza, smash burgare, kebab och sides i Järna. Beställ och betala online, hämta när det är klart.",
+    description: sokbeskrivning,
     servesCuisine: ["Pizza", "Burgare", "Kebab"],
     hasMenu: `${restaurang.url}/meny`,
     telephone: restaurang.telefonE164,

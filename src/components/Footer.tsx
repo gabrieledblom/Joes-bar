@@ -67,7 +67,7 @@ export function Footer() {
             href="/villkor"
             className="mt-4 inline-block text-sm text-jb-rosa hover:underline"
           >
-            Villkor och betalning
+            {bestallning.aktiv ? "Villkor och betalning" : "Kontakt och villkor"}
           </Link>
           <Link
             href="/integritetspolicy"
@@ -102,7 +102,11 @@ export function Footer() {
       </div>
 
       <div className="border-t border-jb-linje-svag px-4 py-5 text-center text-xs text-jb-dampad sm:px-6">
-        <p>Betalning sker säkert via Stripe med kort eller Swish.</p>
+        {bestallning.aktiv ? (
+          <p>Betalning sker säkert via Stripe med kort eller Swish.</p>
+        ) : (
+          <p>Ring {restaurang.telefon} och beställ.</p>
+        )}
         {restaurang.byggare ? (
           <p className="mt-4 text-base font-bold text-jb-text sm:text-lg">
             Designad och byggd av {restaurang.byggare}

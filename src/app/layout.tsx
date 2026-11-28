@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Anton, Geist, Geist_Mono } from "next/font/google";
 import { CartProvider } from "@/lib/cart";
 import { ButikProvider } from "@/lib/butik-klient";
-import { restaurang } from "@/data/restaurang";
+import { restaurang, sokbeskrivning } from "@/data/restaurang";
 import "./globals.css";
 
 const anton = Anton({
@@ -24,8 +24,7 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const beskrivning =
-  "Pizza, smash burgare, kebab och sides i Järna. Beställ och betala online, hämta när det är klart.";
+const beskrivning = sokbeskrivning;
 
 export const metadata: Metadata = {
   metadataBase: new URL(restaurang.url),

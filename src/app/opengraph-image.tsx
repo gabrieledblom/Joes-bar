@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { restaurang } from "@/data/restaurang";
+import { bestallning, restaurang } from "@/data/restaurang";
 
 /** Bilden som visas när någon delar länken i Messenger, WhatsApp, sms eller på Facebook. */
 export const alt = `${restaurang.namn} – ${restaurang.tagline} i ${restaurang.ort}`;
@@ -44,7 +44,9 @@ export default function OpenGraphBild() {
             color: "#b9aacb",
           }}
         >
-          Pizza · Smash burgare · Kebab · Beställ online
+          {bestallning.aktiv
+            ? "Pizza · Smash burgare · Kebab · Beställ online"
+            : `Pizza · Smash burgare · Kebab · Ring ${restaurang.telefon}`}
         </div>
       </div>
     ),

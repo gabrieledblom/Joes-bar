@@ -31,6 +31,17 @@ vi.mock("@/data/menu-data", async (importOriginal) => {
   };
 });
 
+// Sajten kan stå i ringläge (bestallning.aktiv = false), där servern vägrar
+// alla ordrar - det testas i ringlage.test.ts. Här testas prisberäkningen och
+// valideringen som gäller den dag onlinebeställningen slås på igen.
+vi.mock("@/data/restaurang", async (importOriginal) => {
+  const verklig = await importOriginal<typeof import("@/data/restaurang")>();
+  return {
+    ...verklig,
+    bestallning: { ...verklig.bestallning, aktiv: true },
+  };
+});
+
 type Inmatning = Partial<z.input<typeof kundordersSchema>>;
 
 function order(over: Inmatning = {}) {

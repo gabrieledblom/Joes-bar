@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { restaurang } from "@/data/restaurang";
+import { bestallning, restaurang } from "@/data/restaurang";
 
 export const metadata: Metadata = {
   title: "Integritetspolicy",
@@ -30,6 +30,9 @@ export default function Integritetspolicysida() {
           Gäller från och med att den här sidan publicerades. Beskriver hur{" "}
           {restaurang.namn} behandlar personuppgifter när du beställer på den
           här webbplatsen.
+          {!bestallning.aktiv
+            ? " Just nu går det inte att beställa på webbplatsen utan du ringer in din beställning, så texten nedan beskriver vad som gäller den dag onlinebeställningen slås på igen. Webbplatsen samlar idag inte in några uppgifter om dig, och använder inga kakor eller spårning."
+            : ""}
         </p>
 
         <Avsnitt rubrik="Personuppgiftsansvarig">

@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { HeroScen } from "@/components/HeroScen";
 import { OppetSkylt } from "@/components/OppetSkylt";
+import { RingOchBestall } from "@/components/RingOchBestall";
 import { Avslojning } from "@/components/Avslojning";
 import { kategorier, ratterIKategori } from "@/data/menu-data";
 import { bestallning, restaurang } from "@/data/restaurang";
@@ -44,27 +45,44 @@ export default function Startsida() {
               <span className="text-jb-rosa">Maten är redan på gång.</span>
             </h1>
             <p className="mt-6 max-w-[46ch] text-base text-jb-dampad sm:text-lg">
-              Hela menyn från {restaurang.namn} i {restaurang.ort}. Betala med
-              kort eller Swish, så börjar köket direkt.
+              {bestallning.aktiv
+                ? `Hela menyn från ${restaurang.namn} i ${restaurang.ort}. Betala med kort eller Swish, så börjar köket direkt.`
+                : `Hela menyn från ${restaurang.namn} i ${restaurang.ort}. Ring och beställ, så börjar köket direkt.`}
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link
-                href="/meny"
-                className="inline-flex items-center gap-2 rounded-jb bg-jb-rosa px-6 py-3.5 text-base font-semibold text-jb-motsatt transition-colors hover:bg-jb-rosa-mork active:scale-[0.98]"
-              >
-                Beställ nu
-                <ArrowRightIcon size={18} weight="bold" aria-hidden />
-              </Link>
-              <a
-                href={`tel:${restaurang.telefonE164}`}
-                className="inline-flex items-center gap-2 rounded-jb border border-jb-linje px-6 py-3.5 text-base text-jb-text transition-colors hover:border-jb-rosa"
-              >
-                <PhoneIcon size={18} weight="bold" aria-hidden />
-                Ring och beställ
-                <span className="hidden text-jb-dampad sm:inline">
-                  · {restaurang.telefon}
-                </span>
-              </a>
+              {bestallning.aktiv ? (
+                <>
+                  <Link
+                    href="/meny"
+                    className="inline-flex items-center gap-2 rounded-jb bg-jb-rosa px-6 py-3.5 text-base font-semibold text-jb-motsatt transition-colors hover:bg-jb-rosa-mork active:scale-[0.98]"
+                  >
+                    Beställ nu
+                    <ArrowRightIcon size={18} weight="bold" aria-hidden />
+                  </Link>
+                  <a
+                    href={`tel:${restaurang.telefonE164}`}
+                    className="inline-flex items-center gap-2 rounded-jb border border-jb-linje px-6 py-3.5 text-base text-jb-text transition-colors hover:border-jb-rosa"
+                  >
+                    <PhoneIcon size={18} weight="bold" aria-hidden />
+                    Ring och beställ
+                    <span className="hidden text-jb-dampad sm:inline">
+                      · {restaurang.telefon}
+                    </span>
+                  </a>
+                </>
+              ) : (
+                <>
+                  {/* Ringläge: "Beställ nu" visar numret. */}
+                  <RingOchBestall />
+                  <Link
+                    href="/meny"
+                    className="inline-flex items-center gap-2 rounded-jb border border-jb-linje px-6 py-3.5 text-base text-jb-text transition-colors hover:border-jb-rosa"
+                  >
+                    Se menyn
+                    <ArrowRightIcon size={18} weight="bold" aria-hidden />
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </section>
@@ -133,20 +151,36 @@ export default function Startsida() {
                 Så går det till
               </h2>
               <ol className="space-y-8">
-                {[
-                  {
-                    rubrik: "Välj",
-                    text: "Plocka ihop din beställning ur menyn. Skriv en notering på en rätt om du vill ha den utan lök.",
-                  },
-                  {
-                    rubrik: "Betala",
-                    text: "Kort eller Swish i kassan. Köket får ordern i samma sekund betalningen går igenom.",
-                  },
-                  {
-                    rubrik: "Hämta",
-                    text: `Maten är normalt klar efter cirka ${bestallning.tillagningsminuter} minuter. Du får kvitto och ordernummer på sms eller mejl.`,
-                  },
-                ].map((steg) => (
+                {(bestallning.aktiv
+                  ? [
+                      {
+                        rubrik: "Välj",
+                        text: "Plocka ihop din beställning ur menyn. Skriv en notering på en rätt om du vill ha den utan lök.",
+                      },
+                      {
+                        rubrik: "Betala",
+                        text: "Kort eller Swish i kassan. Köket får ordern i samma sekund betalningen går igenom.",
+                      },
+                      {
+                        rubrik: "Hämta",
+                        text: `Maten är normalt klar efter cirka ${bestallning.tillagningsminuter} minuter. Du får kvitto och ordernummer på sms eller mejl.`,
+                      },
+                    ]
+                  : [
+                      {
+                        rubrik: "Välj",
+                        text: "Titta på menyn och bestäm dig. Har du en allergi, säg det när du ringer.",
+                      },
+                      {
+                        rubrik: "Ring",
+                        text: `Ring ${restaurang.telefon} och berätta vad du vill ha. Vi säger när maten är klar.`,
+                      },
+                      {
+                        rubrik: "Hämta",
+                        text: `Maten är normalt klar efter cirka ${bestallning.tillagningsminuter} minuter. Du hämtar och betalar i restaurangen.`,
+                      },
+                    ]
+                ).map((steg) => (
                   <li
                     key={steg.rubrik}
                     className="jb-avsloj border-l-2 border-jb-rosa pl-5"

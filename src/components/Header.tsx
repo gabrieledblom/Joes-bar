@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BagIcon } from "@phosphor-icons/react/dist/ssr";
+import { BagIcon, PhoneIcon } from "@phosphor-icons/react/dist/ssr";
 import { useCart } from "@/lib/cart";
+import { bestallning, restaurang } from "@/data/restaurang";
 import { Logotyp } from "./Logotyp";
 
 const lankar = [
@@ -40,6 +41,18 @@ export function Header() {
             );
           })}
 
+          {!bestallning.aktiv ? (
+            <a
+              href={`tel:${restaurang.telefonE164}`}
+              className="ml-1 flex items-center gap-2 rounded-jb bg-jb-rosa px-3 py-2.5 text-sm font-semibold text-jb-motsatt transition-transform hover:bg-jb-rosa-mork active:scale-[0.98] sm:px-4"
+            >
+              <PhoneIcon size={18} weight="bold" aria-hidden />
+              <span>Ring</span>
+              <span className="hidden tabular-nums sm:inline">
+                {restaurang.telefon}
+              </span>
+            </a>
+          ) : (
           <Link
             href="/kassa"
             className="relative ml-1 flex items-center gap-2 rounded-jb bg-jb-rosa px-3 py-2.5 text-sm font-semibold text-jb-motsatt transition-transform hover:bg-jb-rosa-mork active:scale-[0.98] sm:px-4"
@@ -55,6 +68,7 @@ export function Header() {
               {laddad ? `${antalVaror} varor i varukorgen` : "Varukorg"}
             </span>
           </Link>
+          )}
         </nav>
       </div>
     </header>

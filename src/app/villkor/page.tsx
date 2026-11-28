@@ -136,25 +136,40 @@ export default function Villkorssida() {
           </ul>
         </Avsnitt>
 
-        <Avsnitt rubrik="Betalning">
-          <p>
-            Betalning sker i förskott via Stripe med kort eller Swish. Beloppet
-            dras när du bekräftar betalningen. Din order registreras hos oss
-            först när betalningen är genomförd; avbryter du betalningen skapas
-            ingen beställning och inga pengar dras.
-          </p>
-          <p className="mt-3">
-            Vi hanterar aldrig dina kortuppgifter. De går direkt till Stripe,
-            som är certifierad betaltjänstleverantör.
-          </p>
-        </Avsnitt>
+        {bestallning.aktiv ? (
+          <Avsnitt rubrik="Betalning">
+            <p>
+              Betalning sker i förskott via Stripe med kort eller Swish. Beloppet
+              dras när du bekräftar betalningen. Din order registreras hos oss
+              först när betalningen är genomförd; avbryter du betalningen skapas
+              ingen beställning och inga pengar dras.
+            </p>
+            <p className="mt-3">
+              Vi hanterar aldrig dina kortuppgifter. De går direkt till Stripe,
+              som är certifierad betaltjänstleverantör.
+            </p>
+          </Avsnitt>
+        ) : (
+          <Avsnitt rubrik="Beställning och betalning">
+            <p>
+              Du beställer genom att ringa oss
+              {restaurang.telefon ? ` på ${restaurang.telefon}` : ""} under
+              öppettiderna ovan. Det går inte att beställa eller betala på
+              webbplatsen. Du betalar i restaurangen när du hämtar din mat.
+            </p>
+          </Avsnitt>
+        )}
 
         <Avsnitt rubrik="Avhämtning och leverans">
           <p>
-            Maten lagas när betalningen gått igenom och är normalt klar efter
-            cirka {bestallning.tillagningsminuter} minuter. Du hämtar den i
-            restaurangen under öppettiderna ovan. Väljer du servering till
-            bordet kommer vi ut med maten till det bordsnummer du angav.
+            {bestallning.aktiv
+              ? "Maten lagas när betalningen gått igenom"
+              : "Maten lagas när du har beställt"}{" "}
+            och är normalt klar efter cirka {bestallning.tillagningsminuter}{" "}
+            minuter. Du hämtar den i restaurangen under öppettiderna ovan.
+            {bestallning.aktiv
+              ? " Väljer du servering till bordet kommer vi ut med maten till det bordsnummer du angav."
+              : ""}
           </p>
           <p className="mt-3">Vi kör inte ut mat.</p>
         </Avsnitt>
@@ -169,18 +184,29 @@ export default function Villkorssida() {
             Blir något fel med din beställning, hör av dig till oss så snart du
             märker det, helst samma dag
             {restaurang.telefon ? ` på ${restaurang.telefon}` : ""}. Vi lagar om
-            eller betalar tillbaka. Återbetalning görs till samma betalsätt som
-            du använde och tar normalt några bankdagar.
+            eller betalar tillbaka.
+            {bestallning.aktiv
+              ? " Återbetalning görs till samma betalsätt som du använde och tar normalt några bankdagar."
+              : ""}
           </p>
         </Avsnitt>
 
         <Avsnitt rubrik="Dina uppgifter">
-          <p>
-            Vi sparar namn, mobilnummer eller e-post och din beställning för att
-            kunna laga maten, skicka kvitto och sköta bokföringen. Uppgifterna
-            delas bara med Stripe för betalningen och med vår sms- och
-            e-postleverantör för kvittot. Vi säljer dem aldrig vidare.
-          </p>
+          {bestallning.aktiv ? (
+            <p>
+              Vi sparar namn, mobilnummer eller e-post och din beställning för
+              att kunna laga maten, skicka kvitto och sköta bokföringen.
+              Uppgifterna delas bara med Stripe för betalningen och med vår sms-
+              och e-postleverantör för kvittot. Vi säljer dem aldrig vidare.
+            </p>
+          ) : (
+            <p>
+              Webbplatsen tar inte emot beställningar och samlar inte in några
+              personuppgifter om dig. Det du berättar när du ringer, till
+              exempel ditt namn, använder vi för att laga och lämna ut din
+              beställning. Vi säljer inga uppgifter vidare.
+            </p>
+          )}
           <p className="mt-3">
             Vill du att vi tar bort dina uppgifter
             {restaurang.epost ? `, mejla ${restaurang.epost}` : ", hör av dig"}.
@@ -201,9 +227,9 @@ export default function Villkorssida() {
 
         <Avsnitt rubrik="Allergier">
           <p>
-            Noteringsfältet i beställningen går till köket, men vi kan inte
-            garantera en helt allergenfri tillagning. Har du en allergi som
-            spelar roll, ring oss innan du beställer.
+            {bestallning.aktiv
+              ? "Noteringsfältet i beställningen går till köket, men vi kan inte garantera en helt allergenfri tillagning. Har du en allergi som spelar roll, ring oss innan du beställer."
+              : "Vi kan inte garantera en helt allergenfri tillagning. Har du en allergi som spelar roll, säg det när du ringer och beställer."}
           </p>
         </Avsnitt>
       </main>

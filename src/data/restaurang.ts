@@ -82,8 +82,13 @@ export const dagNamn: Record<Veckodag, string> = {
  * BESTÄLLNING
  * ---------------------------------------------------------------------- */
 export const bestallning = {
-  /** false stänger av onlinebeställning helt. Menyn syns fortfarande. */
-  aktiv: true,
+  /**
+   * false = RINGLÄGE: gästen ser menyn och ringer in sin beställning. Inget går
+   * att lägga i varukorgen eller betala på sajten, och servern tar inte emot
+   * ordrar. true = onlinebeställning med betalning via Stripe. Allt är kvar i
+   * koden, så att byta tillbaka är en ändring på just den här raden.
+   */
+  aktiv: false,
   /** Ungefärlig tid från betald order till avhämtning. Visas för gästen. */
   tillagningsminuter: 30,
   /** Onlinebeställningen stängs så här många minuter före stängningstid. */
@@ -94,3 +99,8 @@ export const bestallning = {
   antalBord: 20,
   valuta: "sek",
 } as const;
+
+/** Beskrivningen som sökmotorer och delade länkar visar. Följer ringläget. */
+export const sokbeskrivning = bestallning.aktiv
+  ? "Pizza, smash burgare, kebab och sides i Järna. Beställ och betala online, hämta när det är klart."
+  : `Pizza, smash burgare, kebab och sides i Järna. Ring ${restaurang.telefon} och beställ, hämta när det är klart.`;

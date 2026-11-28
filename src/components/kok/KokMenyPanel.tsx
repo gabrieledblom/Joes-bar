@@ -82,7 +82,7 @@ export function KokMenyPanel({ stang }: { stang: () => void }) {
           <p className="mt-1 text-sm text-jb-dampad">
             {pausad
               ? "Pausad. Gäster kan se menyn men inte beställa online."
-              : "Öppen. Gäster kan beställa och betala online."}{" "}
+              : "Öppen. Gäster kan beställa och betala online. (Sajten är just nu i ringläge och tar inga onlineordrar.)"}{" "}
             En paus släpps av sig själv kl 05 i morgon bitti.
           </p>
           <button
