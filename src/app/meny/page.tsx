@@ -11,10 +11,10 @@ import { bestallning, restaurang } from "@/data/restaurang";
 import { formateraPris } from "@/lib/pengar";
 
 export const metadata: Metadata = {
-  title: "Meny – pizza, smash burgare, kebab & sides",
+  title: "Meny – pizza, kebab & grill",
   description: bestallning.aktiv
-    ? "Pizza, smash burgare, kebab och gyros, sides. Beställ online och hämta i Järna."
-    : `Pizza, smash burgare, kebab och gyros, sides. Ring ${restaurang.telefon} och beställ, hämta i Järna.`,
+    ? "Pizza, kebabrätter, hamburgartallrik, schnitzel och fish & chips. Beställ online och hämta i Järna."
+    : `Pizza, kebabrätter, hamburgartallrik, schnitzel och fish & chips. Ring ${restaurang.telefon} och beställ, hämta i Järna.`,
   alternates: { canonical: "/meny" },
 };
 

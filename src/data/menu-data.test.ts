@@ -20,10 +20,10 @@ describe("menyns data", () => {
     }
   });
 
-  it("har namn och beskrivning på varje rätt", () => {
+  it("har namn på varje rätt, och beskrivning där menyn har en", () => {
     for (const ratt of menyn) {
       expect(ratt.namn.length).toBeGreaterThan(0);
-      expect(ratt.beskrivning.length).toBeGreaterThan(0);
+      expect(typeof ratt.beskrivning).toBe("string");
     }
   });
 
@@ -61,5 +61,40 @@ describe("garAttBestalla", () => {
   it("släpper igenom prissatta rätter i lager", () => {
     const medPris = menyn.find((r) => r.pris !== null && r.tillganglig)!;
     expect(garAttBestalla(medPris)).toBe(true);
+  });
+});
+
+describe("den tryckta menyn", () => {
+  const pizzor = menyn.filter((r) => r.kategori.startsWith("pizza-klass-"));
+
+  it("har 26 pizzor med de tryckta numren 1 till 26", () => {
+    const nummer = pizzor.map((p) => p.nummer).sort((a, b) => a! - b!);
+    expect(nummer).toEqual(Array.from({ length: 26 }, (_, i) => i + 1));
+  });
+
+  it("har klasspriserna 60, 80 och 100 kr på rätt nummer", () => {
+    for (const p of pizzor) {
+      const forvantat = p.nummer! <= 10 ? 60 : p.nummer! <= 20 ? 80 : 100;
+      expect(p.pris, `${p.nummer} ${p.namn}`).toBe(forvantat);
+    }
+  });
+
+  it("har kebabrätterna och övrigt till menyns priser", () => {
+    const pris = (id: string) => menyn.find((r) => r.id === id)?.pris;
+    expect(pris("kebab-pitabrod")).toBe(60);
+    expect(pris("kebab-rulle")).toBe(80);
+    expect(pris("kebab-tallrik")).toBe(110);
+    expect(pris("kebab-salladsbowl")).toBe(110);
+    expect(pris("ovrigt-hamburgartallrik")).toBe(110);
+    expect(pris("ovrigt-fish-chips")).toBe(110);
+    expect(pris("ovrigt-flasknoisette")).toBe(110);
+    expect(pris("ovrigt-schnitzel")).toBe(110);
+    expect(pris("ovrigt-pommestallrik")).toBe(30);
+  });
+
+  it("har bara nummer på pizzorna", () => {
+    for (const r of menyn.filter((r) => !r.kategori.startsWith("pizza-klass-"))) {
+      expect(r.nummer).toBeUndefined();
+    }
   });
 });

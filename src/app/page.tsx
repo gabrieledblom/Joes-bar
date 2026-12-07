@@ -106,9 +106,9 @@ export default function Startsida() {
                   <Avslojning
                     key={kategori.id}
                     className={
-                      // Pizza får dubbel bredd: största kategorin, och rutnätet
-                      // blir ojämnt i stället för fem lika stora rutor.
-                      kategori.id === "pizza" ? "lg:col-span-2" : ""
+                      // Sista rutan tar hela raden, så att rutnätet inte
+                      // slutar med ett tomt hål.
+                      kategori.id === "ovrigt" ? "sm:col-span-2" : ""
                     }
                   >
                     <Link

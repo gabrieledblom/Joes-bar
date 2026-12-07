@@ -4,7 +4,7 @@ import { kategorier } from "@/data/menu-data";
 
 /**
  * Vågrätt kategorirad under headern. På mobil är menyn lång; utan den här
- * får gästen skrolla förbi tio pizzor för att hitta sides.
+ * får gästen skrolla förbi tjugosex pizzor för att hitta kebabrätterna.
  */
 export function KategoriNav() {
   return (

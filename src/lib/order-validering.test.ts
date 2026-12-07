@@ -9,11 +9,10 @@ import {
 } from "./order-validering";
 import { hittaRatt } from "@/data/menu-data";
 
-// Hela den riktiga menyn är numera fullt prissatt, så testet för "rätt utan
-// pris" nedan kan inte längre peka på en riktig rätt. I stället läggs en
-// påhittad, oprissatt rätt in vid sidan av den riktiga menyn - spärren mot
-// att beställa något utan pris måste fungera igen nästa gång en ny rätt
-// läggs in innan priset är klart.
+// Hela den riktiga menyn är fullt prissatt, så testet för "rätt utan pris"
+// kan inte peka på en riktig rätt. Burgare och sides ligger inte heller på
+// menyn just nu, men koden för side-val ska fungera den dag de kommer
+// tillbaka. Därför läggs påhittade rätter in vid sidan av den riktiga menyn.
 vi.mock("@/data/menu-data", async (importOriginal) => {
   const verklig = await importOriginal<typeof import("@/data/menu-data")>();
   const testRattUtanPris = {
@@ -24,10 +23,27 @@ vi.mock("@/data/menu-data", async (importOriginal) => {
     pris: null,
     tillganglig: true,
   };
+  const testBurgare = {
+    id: "test-burgare",
+    kategori: "smash-burgare" as const,
+    namn: "Testburgare",
+    beskrivning: "Bara för test",
+    pris: 147,
+    tillganglig: true,
+  };
+  const testSide = {
+    id: "test-side",
+    kategori: "sides" as const,
+    namn: "Testpommes",
+    beskrivning: "Bara för test",
+    pris: 47,
+    tillganglig: true,
+  };
+  const extra = [testRattUtanPris, testBurgare, testSide];
   return {
     ...verklig,
     hittaRatt: (id: string) =>
-      id === testRattUtanPris.id ? testRattUtanPris : verklig.hittaRatt(id),
+      extra.find((r) => r.id === id) ?? verklig.hittaRatt(id),
   };
 });
 
@@ -52,7 +68,7 @@ function order(over: Inmatning = {}) {
     typ: "avhamtning",
     bordsnummer: null,
     notering: "",
-    rader: [{ rattId: "pizza-the-classic", antal: 2 }],
+    rader: [{ rattId: "pizza-margaritha", antal: 2 }],
     ...over,
   });
 }
@@ -60,26 +76,27 @@ function order(over: Inmatning = {}) {
 describe("prisberäkning på servern", () => {
   it("räknar om priset från menyn, inte från klienten", () => {
     const { summaOren, rader } = valideraOchRaknaOm(order());
-    // The Classic kostar 113 kr, två stycken.
-    expect(summaOren).toBe(22600);
-    expect(rader[0].styckprisOren).toBe(11300);
+    // Margaritha (klass 1) kostar 60 kr, två stycken.
+    expect(summaOren).toBe(12000);
+    expect(rader[0].styckprisOren).toBe(6000);
   });
 
   it("fryser rättens namn och pris på ordern", () => {
     const { rader } = valideraOchRaknaOm(order());
-    expect(rader[0].namn).toBe(hittaRatt("pizza-the-classic")!.namn);
+    expect(rader[0].namn).toBe(hittaRatt("pizza-margaritha")!.namn);
   });
 
   it("summerar flera rader", () => {
     const { summaOren } = valideraOchRaknaOm(
       order({
         rader: [
-          { rattId: "pizza-the-classic", antal: 1 },
-          { rattId: "side-pommes", antal: 3 },
+          { rattId: "pizza-margaritha", antal: 1 },
+          { rattId: "ovrigt-pommestallrik", antal: 3 },
         ],
       }),
     );
-    expect(summaOren).toBe(11300 + 3 * 4700);
+    // Margaritha 60 kr + tre Pommestallrikar à 30 kr.
+    expect(summaOren).toBe(6000 + 3 * 3000);
   });
 });
 
@@ -88,19 +105,19 @@ describe("side till smash-burgare", () => {
     const { rader, summaOren } = valideraOchRaknaOm(
       order({
         rader: [
-          { rattId: "burgare-joes-og", antal: 1, sideId: "side-pommes" },
+          { rattId: "test-burgare", antal: 1, sideId: "test-side" },
         ],
       }),
     );
-    // Joe's OG kostar 147 kr, Pommes 47 kr.
+    // Testburgaren kostar 147 kr, testsiden 47 kr.
     expect(rader[0].styckprisOren).toBe(19400);
-    expect(rader[0].sideNamn).toBe("Pommes");
+    expect(rader[0].sideNamn).toBe("Testpommes");
     expect(summaOren).toBe(19400);
   });
 
   it("går bra utan side ('bara burgare')", () => {
     const { rader } = valideraOchRaknaOm(
-      order({ rader: [{ rattId: "burgare-joes-og", antal: 1 }] }),
+      order({ rader: [{ rattId: "test-burgare", antal: 1 }] }),
     );
     expect(rader[0].styckprisOren).toBe(14700);
     expect(rader[0].sideNamn).toBeUndefined();
@@ -111,7 +128,7 @@ describe("side till smash-burgare", () => {
       valideraOchRaknaOm(
         order({
           rader: [
-            { rattId: "pizza-the-classic", antal: 1, sideId: "side-pommes" },
+            { rattId: "pizza-margaritha", antal: 1, sideId: "test-side" },
           ],
         }),
       ),
@@ -123,7 +140,7 @@ describe("side till smash-burgare", () => {
       valideraOchRaknaOm(
         order({
           rader: [
-            { rattId: "burgare-joes-og", antal: 1, sideId: "hittepa" },
+            { rattId: "test-burgare", antal: 1, sideId: "hittepa" },
           ],
         }),
       ),
@@ -134,9 +151,9 @@ describe("side till smash-burgare", () => {
 describe("fria tillval på pizza", () => {
   it("lägger på tillvalens pris utan att kräva något val", () => {
     const { rader } = valideraOchRaknaOm(
-      order({ rader: [{ rattId: "pizza-the-classic", antal: 1 }] }),
+      order({ rader: [{ rattId: "pizza-margaritha", antal: 1 }] }),
     );
-    expect(rader[0].styckprisOren).toBe(11300);
+    expect(rader[0].styckprisOren).toBe(6000);
     expect(rader[0].tillvalNamn).toBeUndefined();
   });
 
@@ -145,17 +162,17 @@ describe("fria tillval på pizza", () => {
       order({
         rader: [
           {
-            rattId: "pizza-the-classic",
+            rattId: "pizza-margaritha",
             antal: 1,
             tillval: ["pizza-glutenfri-botten", "pizza-veganost"],
           },
         ],
       }),
     );
-    // The Classic 113 kr + glutenfri botten 40 kr + veganost 30 kr.
-    expect(rader[0].styckprisOren).toBe(18300);
+    // Margaritha 60 kr + glutenfri botten 40 kr + veganost 30 kr.
+    expect(rader[0].styckprisOren).toBe(13000);
     expect(rader[0].tillvalNamn).toEqual(["Glutenfri botten", "Veganost"]);
-    expect(summaOren).toBe(18300);
+    expect(summaOren).toBe(13000);
   });
 
   it("avvisar ett tillval som inte finns på rätten", () => {
@@ -164,7 +181,7 @@ describe("fria tillval på pizza", () => {
         order({
           rader: [
             {
-              rattId: "burgare-joes-og",
+              rattId: "test-burgare",
               antal: 1,
               tillval: ["pizza-glutenfri-botten"],
             },
@@ -209,7 +226,7 @@ describe("val som inte hör till rätten", () => {
       order({
         rader: [
           {
-            rattId: "pizza-the-classic",
+            rattId: "pizza-margaritha",
             antal: 1,
             protein: "Kebab",
             tillbehor: "Ris",
@@ -227,7 +244,7 @@ describe("val som inte hör till rätten", () => {
         order({
           rader: [
             {
-              rattId: "pizza-the-classic",
+              rattId: "pizza-margaritha",
               antal: 1,
               tillval: ["pizza-veganost", "pizza-veganost"],
             },
@@ -241,7 +258,7 @@ describe("val som inte hör till rätten", () => {
 describe("rätter som köket markerat slut", () => {
   it("avvisar en slutsåld rätt", () => {
     expect(() =>
-      valideraOchRaknaOm(order(), new Set(["pizza-the-classic"])),
+      valideraOchRaknaOm(order(), new Set(["pizza-margaritha"])),
     ).toThrow(/slut för i dag/);
   });
 
@@ -250,12 +267,12 @@ describe("rätter som köket markerat slut", () => {
       valideraOchRaknaOm(
         order({
           rader: [
-            { rattId: "burgare-joes-og", antal: 1, sideId: "side-pommes" },
+            { rattId: "test-burgare", antal: 1, sideId: "test-side" },
           ],
         }),
-        new Set(["side-pommes"]),
+        new Set(["test-side"]),
       ),
-    ).toThrow(/Pommes är tyvärr slut/);
+    ).toThrow(/Testpommes är tyvärr slut/);
   });
 
   it("släpper igenom allt annat", () => {
@@ -298,10 +315,10 @@ describe("rätter som inte går att beställa", () => {
 
 describe("tak för en onlinebeställning", () => {
   it("avvisar en beställning över 10 000 kr", () => {
-    // 99 st Joe's OG à 147 kr = 14 553 kr.
+    // 99 st Hamburgartallrik à 110 kr = 10 890 kr.
     expect(() =>
       valideraOchRaknaOm(
-        order({ rader: [{ rattId: "burgare-joes-og", antal: 99 }] }),
+        order({ rader: [{ rattId: "ovrigt-hamburgartallrik", antal: 99 }] }),
       ),
     ).toThrow(/för stor/);
   });
@@ -309,7 +326,7 @@ describe("tak för en onlinebeställning", () => {
   it("släpper igenom ett stort men rimligt sällskap", () => {
     expect(() =>
       valideraOchRaknaOm(
-        order({ rader: [{ rattId: "burgare-joes-og", antal: 20 }] }),
+        order({ rader: [{ rattId: "ovrigt-hamburgartallrik", antal: 20 }] }),
       ),
     ).not.toThrow();
   });

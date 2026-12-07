@@ -29,7 +29,7 @@ const beskrivning = sokbeskrivning;
 export const metadata: Metadata = {
   metadataBase: new URL(restaurang.url),
   title: {
-    default: `${restaurang.namn} ${restaurang.ort} · Pizza, smash burgare & kebab`,
+    default: `${restaurang.namn} ${restaurang.ort} · Pizzeria, kebab & grill`,
     template: `%s · ${restaurang.namn}`,
   },
   description: beskrivning,
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: restaurang.namn,
     locale: "sv_SE",
-    title: `${restaurang.namn} ${restaurang.ort} · Pizza, smash burgare & kebab`,
+    title: `${restaurang.namn} ${restaurang.ort} · Pizzeria, kebab & grill`,
     description: beskrivning,
   },
   twitter: { card: "summary_large_image" },

@@ -36,7 +36,7 @@ export function restaurangJsonLd() {
     url: restaurang.url,
     image: `${restaurang.url}/opengraph-image`,
     description: sokbeskrivning,
-    servesCuisine: ["Pizza", "Burgare", "Kebab"],
+    servesCuisine: ["Pizza", "Kebab", "Grill"],
     hasMenu: `${restaurang.url}/meny`,
     telephone: restaurang.telefonE164,
     ...(restaurang.epost ? { email: restaurang.epost } : {}),

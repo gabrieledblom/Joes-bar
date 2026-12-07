@@ -21,20 +21,23 @@
  * ==========================================================================*/
 
 export type Kategori =
-  | "pizza"
-  | "smash-burgare"
+  | "pizza-klass-1"
+  | "pizza-klass-2"
+  | "pizza-klass-3"
   | "kebab-gyros"
-  | "tillbehor"
-  | "sides"
-  | "andra-alternativ"
-  | "milkshake"
-  | "dessert"
-  | "barnmeny";
+  | "ovrigt"
+  // Finns kvar för att side-valet till burgare ska fungera den dag burgare
+  // och sides läggs tillbaka på menyn. Inga rätter hör hit just nu.
+  | "smash-burgare"
+  | "sides";
 
 export interface MenuItem {
   id: string;
   kategori: Kategori;
+  /** Numret på den tryckta menyn. Det man säger i telefonen: "nummer 14". */
+  nummer?: number;
   namn: string;
+  /** Kan vara tom när rätten inte har någon beskrivning på menyn. */
   beskrivning: string;
   /** Hela kronor. null = priset är inte satt än; rätten går inte att beställa. */
   pris: number | null;
@@ -51,62 +54,38 @@ export interface KategoriInfo {
 }
 
 /* -------------------------------------------------------------------------
- * Kategorierna, i den ordning de visas.
+ * Kategorierna, i den ordning de visas. Samma indelning som den tryckta menyn.
  * ---------------------------------------------------------------------- */
 export const kategorier: KategoriInfo[] = [
   {
-    id: "pizza",
-    namn: "Pizza",
-    underrubrik: "Bakade på plats",
+    id: "pizza-klass-1",
+    namn: "Pizza klass 1",
+    underrubrik: "Alla 60 kr · serveras med ost & tomatsås",
     farg: "rosa",
   },
   {
-    id: "smash-burgare",
-    namn: "Smash Burgare",
-    underrubrik: "Handsmashade burgare",
+    id: "pizza-klass-2",
+    namn: "Pizza klass 2",
+    underrubrik: "Alla 80 kr · serveras med ost & tomatsås",
     farg: "gul",
+  },
+  {
+    id: "pizza-klass-3",
+    namn: "Pizza klass 3",
+    underrubrik: "Alla 100 kr · serveras med ost & tomatsås",
+    farg: "cyan",
   },
   {
     id: "kebab-gyros",
-    namn: "Kebab & Gyros",
-    underrubrik: "Kebab · Gyros · Kyckling · Falafel · Halloumi",
-    farg: "gul",
-  },
-  {
-    id: "tillbehor",
-    namn: "Tillbehör",
-    underrubrik: "Såser & dressingar",
-    farg: "cyan",
-  },
-  {
-    id: "sides",
-    namn: "Sides",
-    underrubrik: "Serveras som tillbehör eller för sig",
-    farg: "cyan",
-  },
-  {
-    id: "andra-alternativ",
-    namn: "Andra alternativ",
-    underrubrik: "Utöver menyn",
+    namn: "Kebabrätter",
+    underrubrik: "Välj mellan Kebab · Gyros · Kyckling · Falafel",
     farg: "orange",
   },
   {
-    id: "milkshake",
-    namn: "Milkshake",
-    underrubrik: "Handgjorda shakes",
+    id: "ovrigt",
+    namn: "Övrigt",
+    underrubrik: "Tallrikar",
     farg: "rosa",
-  },
-  {
-    id: "dessert",
-    namn: "Dessert",
-    underrubrik: "Söta avslutningar",
-    farg: "gul",
-  },
-  {
-    id: "barnmeny",
-    namn: "Barnmeny",
-    underrubrik: "3 rätter för de små",
-    farg: "cyan",
   },
 ];
 
@@ -114,491 +93,315 @@ export const kategorier: KategoriInfo[] = [
  * RÄTTERNA
  * ---------------------------------------------------------------------- */
 export const menyn: MenuItem[] = [
-  /* ---- PIZZA ---------------------------------------------------------- */
+  /* ---- PIZZA KLASS 1 · 60 KR ---------------------------------- */
   {
-    id: "pizza-the-classic",
-    kategori: "pizza",
-    namn: "The Classic",
-    beskrivning: "Tomatsås & ost",
-    pris: 113,
+    id: "pizza-margaritha",
+    kategori: "pizza-klass-1",
+    nummer: 1,
+    namn: "Margaritha",
+    beskrivning: "Ost & tomatsås",
+    pris: 60,
     tillganglig: true,
   },
   {
-    id: "pizza-ham-cheese",
-    kategori: "pizza",
-    namn: "Ham & Cheese",
+    id: "pizza-funghi",
+    kategori: "pizza-klass-1",
+    nummer: 2,
+    namn: "Funghi",
+    beskrivning: "Champinjoner",
+    pris: 60,
+    tillganglig: true,
+  },
+  {
+    id: "pizza-vesuvio",
+    kategori: "pizza-klass-1",
+    nummer: 3,
+    namn: "Vesuvio",
     beskrivning: "Skinka",
-    pris: 117,
+    pris: 60,
     tillganglig: true,
   },
   {
-    id: "pizza-pineapple",
-    kategori: "pizza",
-    namn: "Pineapple",
-    beskrivning: "Skinka & ananas",
-    pris: 121,
+    id: "pizza-calzone",
+    kategori: "pizza-klass-1",
+    nummer: 4,
+    namn: "Calzone",
+    beskrivning: "Inbakad skinka",
+    pris: 60,
     tillganglig: true,
   },
   {
-    id: "pizza-capri",
-    kategori: "pizza",
-    namn: "Capri",
-    beskrivning: "Skinka & champinjoner",
-    pris: 121,
+    id: "pizza-capricciosa",
+    kategori: "pizza-klass-1",
+    nummer: 5,
+    namn: "Capricciosa",
+    beskrivning: "Skinka, champinjon",
+    pris: 60,
     tillganglig: true,
   },
   {
-    id: "pizza-the-fold",
-    kategori: "pizza",
-    namn: "The Fold",
-    beskrivning: "Inbakad med skinka",
-    pris: 117,
+    id: "pizza-hawaii",
+    kategori: "pizza-klass-1",
+    nummer: 6,
+    namn: "Hawaii",
+    beskrivning: "Skinka, ananas",
+    pris: 60,
     tillganglig: true,
   },
   {
-    id: "pizza-veggie",
-    kategori: "pizza",
-    namn: "Veggie",
-    beskrivning: "Champinjoner, paprika, lök & oliver",
-    pris: 121,
+    id: "pizza-al-tonno",
+    kategori: "pizza-klass-1",
+    nummer: 7,
+    namn: "Al Tonno",
+    beskrivning: "Tonfisk, lök",
+    pris: 60,
     tillganglig: true,
   },
   {
-    id: "pizza-new-yorker",
-    kategori: "pizza",
-    namn: "New Yorker",
-    beskrivning: "Pepperoni, lök & paprika",
-    pris: 126,
+    id: "pizza-bolognese",
+    kategori: "pizza-klass-1",
+    nummer: 8,
+    namn: "Bolognese",
+    beskrivning: "Köttfärs, lök",
+    pris: 60,
     tillganglig: true,
   },
   {
-    id: "pizza-kebaben",
-    kategori: "pizza",
-    namn: "Kebaben",
-    beskrivning: "Isbergssallad, lök, tomat, fefferoni & kebabsås",
-    pris: 137,
+    id: "pizza-pompei",
+    kategori: "pizza-klass-1",
+    nummer: 9,
+    namn: "Pompei",
+    beskrivning: "Ägg, bacon & lök",
+    pris: 60,
     tillganglig: true,
   },
   {
-    id: "pizza-gyrosen",
-    kategori: "pizza",
-    namn: "Gyrosen",
-    beskrivning: "Isbergssallad, lök, tomat, fefferoni & kebabsås",
-    pris: 137,
+    id: "pizza-vegetariana",
+    kategori: "pizza-klass-1",
+    nummer: 10,
+    namn: "Vegetariana",
+    beskrivning: "Champinjon, oliver, paprika, lök & kronärtskocka",
+    pris: 60,
+    tillganglig: true,
+  },
+  /* ---- PIZZA KLASS 2 · 80 KR ---------------------------------- */
+  {
+    id: "pizza-bussola",
+    kategori: "pizza-klass-2",
+    nummer: 11,
+    namn: "Bussola",
+    beskrivning: "Skinka, räkor",
+    pris: 80,
     tillganglig: true,
   },
   {
-    id: "pizza-kyckling-kebaben",
-    kategori: "pizza",
-    namn: "Kyckling Kebaben",
-    beskrivning: "Isbergssallad, lök, tomat, fefferoni & kebabsås",
-    pris: 137,
-    tillganglig: true,
-  },
-
-  /* ---- SMASH BURGARE ---------------------------------------------------
-   * Alla smash-burgare kostar samma pris: 180 gram nötkött (eller friterad
-   * kyckling/halloumi). Ingen side ingår - gästen väljer "bara burgare"
-   * eller lägger till en side från sides-menyn, se kategoriHarSideval.
-   * ------------------------------------------------------------------- */
-  {
-    id: "burgare-joes-og",
-    kategori: "smash-burgare",
-    namn: "Joe's OG",
-    beskrivning:
-      "180 gram nötkött, OG dressing, sallad, rödlök, tomat, ost & saltgurka",
-    pris: 147,
+    id: "pizza-calzone-special",
+    kategori: "pizza-klass-2",
+    nummer: 12,
+    namn: "Calzone Special",
+    beskrivning: "Inbakad skinka, räkor & champinjoner",
+    pris: 80,
     tillganglig: true,
   },
   {
-    id: "burgare-cheez",
-    kategori: "smash-burgare",
-    namn: "Cheez",
-    beskrivning: "180 gram nötkött, ost, ketchup, senap, saltgurka & rödlök",
-    pris: 147,
+    id: "pizza-azteka",
+    kategori: "pizza-klass-2",
+    nummer: 13,
+    namn: "Azteka",
+    beskrivning: "Skinka, jalapeño & tacosås",
+    pris: 80,
     tillganglig: true,
   },
   {
-    id: "burgare-tryffel",
-    kategori: "smash-burgare",
-    namn: "Tryffel",
-    beskrivning:
-      "180 gram nötkött, ost, karamelliserad lök, bacon, tryffelmajo, saltgurka & rostad lök",
-    pris: 147,
+    id: "pizza-mexicana",
+    kategori: "pizza-klass-2",
+    nummer: 14,
+    namn: "Mexicana",
+    beskrivning: "Köttfärs, jalapeño, lök & tacosås",
+    pris: 80,
     tillganglig: true,
   },
   {
-    id: "burgare-hotn-spicy",
-    kategori: "smash-burgare",
-    namn: "Hot'n Spicy",
-    beskrivning:
-      "180 gram nötkött, PJ-ost, jalapeños, jalapeño & lime dressing, sallad & picklad rödlök",
-    pris: 147,
+    id: "pizza-quattro-stagioni",
+    kategori: "pizza-klass-2",
+    nummer: 15,
+    namn: "Quattro Stagioni",
+    beskrivning: "Champinjon, skinka, räkor, musslor & kronärtskocka",
+    pris: 80,
     tillganglig: true,
   },
   {
-    id: "burgare-smokin-rebel",
-    kategori: "smash-burgare",
-    namn: "Smokin' Rebel",
-    beskrivning:
-      "180 gram nötkött, PJ-ost, bacon, BBQ-sås, karamelliserad lök & rostad lök",
-    pris: 147,
+    id: "pizza-italiana",
+    kategori: "pizza-klass-2",
+    nummer: 16,
+    namn: "Italiana",
+    beskrivning: "Räkor, skinka & champinjon",
+    pris: 80,
     tillganglig: true,
   },
   {
-    id: "burgare-crispy-chicken",
-    kategori: "smash-burgare",
-    namn: "Crispy Chicken",
-    beskrivning:
-      "Friterad kyckling, ost, vitlöksdressing, sallad, lök, tomat & saltgurka",
-    pris: 147,
+    id: "pizza-pepperoni",
+    kategori: "pizza-klass-2",
+    nummer: 17,
+    namn: "Pepperoni",
+    beskrivning: "Lök, paprika & pepperoni",
+    pris: 80,
     tillganglig: true,
   },
   {
-    id: "burgare-spicy-chicken",
-    kategori: "smash-burgare",
-    namn: "Spicy Chicken",
-    beskrivning:
-      "Friterad kyckling, PJ-ost, jalapeños, jalapeño & lime sås, sallad & picklad rödlök",
-    pris: 147,
+    id: "pizza-athena",
+    kategori: "pizza-klass-2",
+    nummer: 18,
+    namn: "Athena",
+    beskrivning: "Fetaost, oliver & tomat",
+    pris: 80,
     tillganglig: true,
   },
   {
-    id: "burgare-crispy-halloumi",
-    kategori: "smash-burgare",
-    namn: "Crispy Halloumi",
-    beskrivning:
-      "Friterad halloumi, vitlöksdressing, sallad, tomat & picklad rödlök",
-    pris: 147,
+    id: "pizza-marinara",
+    kategori: "pizza-klass-2",
+    nummer: 19,
+    namn: "Marinara",
+    beskrivning: "Räkor & musslor",
+    pris: 80,
     tillganglig: true,
   },
-
-  /* ---- KEBAB & GYROS -------------------------------------------------- */
   {
-    id: "kebab-salladbowl",
+    id: "pizza-tropicana",
+    kategori: "pizza-klass-2",
+    nummer: 20,
+    namn: "Tropicana",
+    beskrivning: "Banan, skinka, ananas & curry",
+    pris: 80,
+    tillganglig: true,
+  },
+  /* ---- PIZZA KLASS 3 · 100 KR ---------------------------------- */
+  {
+    id: "pizza-kebabpizza",
+    kategori: "pizza-klass-3",
+    nummer: 21,
+    namn: "Kebabpizza",
+    beskrivning: "Kebabkött, sallad, lök, tomat, fefferoni & sås",
+    pris: 100,
+    tillganglig: true,
+  },
+  {
+    id: "pizza-gyrospizza",
+    kategori: "pizza-klass-3",
+    nummer: 22,
+    namn: "Gyrospizza",
+    beskrivning: "Gyroskött, sallad, lök, tomat, fefferoni & sås",
+    pris: 100,
+    tillganglig: true,
+  },
+  {
+    id: "pizza-delmundo",
+    kategori: "pizza-klass-3",
+    nummer: 23,
+    namn: "Delmundo",
+    beskrivning: "Kyckling, champinjon, lök, paprika & oliver",
+    pris: 100,
+    tillganglig: true,
+  },
+  {
+    id: "pizza-alpollo",
+    kategori: "pizza-klass-3",
+    nummer: 24,
+    namn: "Alpollo",
+    beskrivning: "Kyckling, ananas & curry",
+    pris: 100,
+    tillganglig: true,
+  },
+  {
+    id: "pizza-oxfilepizza",
+    kategori: "pizza-klass-3",
+    nummer: 25,
+    namn: "Oxfilépizza",
+    beskrivning: "Oxfilé, lök, tomat & bearnaise",
+    pris: 100,
+    tillganglig: true,
+  },
+  {
+    id: "pizza-acapulco",
+    kategori: "pizza-klass-3",
+    nummer: 26,
+    namn: "Acapulco",
+    beskrivning: "Oxfilé, lök, tacosås & jalapeño",
+    pris: 100,
+    tillganglig: true,
+  },
+  /* ---- KEBABRÄTTER ---------------------------------------------------- */
+  {
+    id: "kebab-pitabrod",
     kategori: "kebab-gyros",
-    namn: "Salladbowl",
-    beskrivning: "Isbergssallad, rödkål, lök, gurka, tomat, fefferoni & sås",
-    pris: 123,
-    tillganglig: true,
-  },
-  {
-    id: "kebab-tallrik",
-    kategori: "kebab-gyros",
-    namn: "Tallrik",
-    beskrivning:
-      "Isbergssallad, rödkål, lök, gurka, tomat, fefferoni, saltgurka & sås",
-    pris: 134,
+    namn: "Pitabröd",
+    beskrivning: "Sallad, tomat, lök, fefferoni & sås",
+    pris: 60,
     tillganglig: true,
   },
   {
     id: "kebab-rulle",
     kategori: "kebab-gyros",
     namn: "Rulle",
-    beskrivning: "Isbergssallad, lök, gurka, tomat & sås",
-    pris: 117,
+    beskrivning: "Sallad, tomat, lök, fefferoni & sås",
+    pris: 80,
     tillganglig: true,
   },
   {
-    id: "kebab-macka",
+    id: "kebab-tallrik",
     kategori: "kebab-gyros",
-    namn: "Macka",
-    beskrivning: "Isbergssallad, rödkål, lök, gurka, tomat, fefferoni & sås",
-    pris: 127,
+    namn: "Tallrik",
+    beskrivning: "Sallad, tomat, lök, fefferoni & sås",
+    pris: 110,
     tillganglig: true,
   },
   {
-    id: "kebab-baguette",
+    id: "kebab-salladsbowl",
     kategori: "kebab-gyros",
-    namn: "Baguette",
-    beskrivning: "Isbergssallad, rödkål, lök, gurka, tomat, fefferoni & sås",
-    pris: 127,
+    namn: "Salladsbowl",
+    beskrivning: "Sallad, tomat, lök, gurka, fefferoni & sås",
+    pris: 110,
     tillganglig: true,
   },
-
-  /* ---- TILLBEHÖR: SÅSER & DRESSINGAR -----------------------------------
-   * Extra portioner sås till kebab, gyros eller burgare.
-   * ------------------------------------------------------------------- */
+  /* ---- ÖVRIGT --------------------------------------------------------- */
   {
-    id: "tillbehor-vitkal-rodkal-sallad",
-    kategori: "tillbehor",
-    namn: "Vitkål/Rödkål Sallad",
-    beskrivning: "Extra portion",
-    pris: 14,
+    id: "ovrigt-hamburgartallrik",
+    kategori: "ovrigt",
+    namn: "Hamburgartallrik",
+    beskrivning: "150 g, serveras med pommes",
+    pris: 110,
     tillganglig: true,
   },
   {
-    id: "tillbehor-vitloksdressing",
-    kategori: "tillbehor",
-    namn: "Vitlöksdressing",
-    beskrivning: "Extra portion",
-    pris: 16,
-    tillganglig: true,
-  },
-  {
-    id: "tillbehor-og-dressing",
-    kategori: "tillbehor",
-    namn: "OG Dressing",
-    beskrivning: "Extra portion",
-    pris: 16,
-    tillganglig: true,
-  },
-  {
-    id: "tillbehor-tomatsas",
-    kategori: "tillbehor",
-    namn: "Tomatsås",
-    beskrivning: "Extra portion",
-    pris: 16,
-    tillganglig: true,
-  },
-  {
-    id: "tillbehor-hot-cheddar",
-    kategori: "tillbehor",
-    namn: "Hot Cheddar",
-    beskrivning: "Extra portion",
-    pris: 16,
-    tillganglig: true,
-  },
-  {
-    id: "tillbehor-bbq-sas",
-    kategori: "tillbehor",
-    namn: "BBQ Sås",
-    beskrivning: "Extra portion",
-    pris: 16,
-    tillganglig: true,
-  },
-  {
-    id: "tillbehor-jalapenos-lime-dressing",
-    kategori: "tillbehor",
-    namn: "Jalapeños & Lime Dressing",
-    beskrivning: "Extra portion",
-    pris: 18,
-    tillganglig: true,
-  },
-  {
-    id: "tillbehor-tryffelmajo",
-    kategori: "tillbehor",
-    namn: "Tryffelmajo",
-    beskrivning: "Extra portion",
-    pris: 18,
-    tillganglig: true,
-  },
-  {
-    id: "tillbehor-bearnaises",
-    kategori: "tillbehor",
-    namn: "Bearnaises",
-    beskrivning: "Extra portion",
-    pris: 18,
-    tillganglig: true,
-  },
-  {
-    id: "tillbehor-kebabsas",
-    kategori: "tillbehor",
-    namn: "Kebabsås",
-    beskrivning: "Extra portion",
-    pris: 18,
-    tillganglig: true,
-  },
-  {
-    id: "tillbehor-chilisas",
-    kategori: "tillbehor",
-    namn: "Chilisås",
-    beskrivning: "Extra portion",
-    pris: 16,
-    tillganglig: true,
-  },
-
-  /* ---- SIDES ---------------------------------------------------------- */
-  {
-    id: "side-vitloksbrod",
-    kategori: "sides",
-    namn: "Vitlöksbröd",
-    beskrivning: "Nybakat bröd med vitlökssmör",
-    pris: 47,
-    tillganglig: true,
-  },
-  {
-    id: "side-pommes",
-    kategori: "sides",
-    namn: "Pommes",
-    beskrivning: "Klassiska pommes frites",
-    pris: 47,
-    tillganglig: true,
-  },
-  {
-    id: "side-sweet-potato-fries",
-    kategori: "sides",
-    namn: "Sweet Potato Fries",
-    beskrivning: "Friterad sötpotatis",
-    pris: 77,
-    tillganglig: true,
-  },
-  {
-    id: "side-chillie-cheese-mix",
-    kategori: "sides",
-    namn: "Chillie Cheese Mix (6 st)",
-    beskrivning: "Friterade ostbollar",
-    pris: 41,
-    tillganglig: true,
-  },
-  {
-    id: "side-mozzarella-sticks",
-    kategori: "sides",
-    namn: "Mozzarella Sticks (4 st)",
-    beskrivning: "Panerad & friterad mozzarella",
-    pris: 48,
-    tillganglig: true,
-  },
-  {
-    id: "side-onionrings",
-    kategori: "sides",
-    namn: "Onionrings (6 st)",
-    beskrivning: "Krispiga friterade lökringar",
-    pris: 41,
-    tillganglig: true,
-  },
-  {
-    id: "side-crispy-halloumi-fries",
-    kategori: "sides",
-    namn: "Crispy Halloumi Fries",
-    beskrivning: "Friterad halloumi, ej panerad",
-    pris: 77,
-    tillganglig: true,
-  },
-  {
-    id: "side-buffalo-wings",
-    kategori: "sides",
-    namn: "Buffalo Wings (6 st)",
-    beskrivning: "Kryddiga kycklingvingar med buffalosås",
-    pris: 91,
-    tillganglig: true,
-  },
-  {
-    id: "side-chicken-bites",
-    kategori: "sides",
-    namn: "Chicken Bites (4 st)",
-    beskrivning: "Krispiga friterade kycklingbitar",
-    pris: 87,
-    tillganglig: true,
-  },
-  {
-    id: "side-cornribs",
-    kategori: "sides",
-    namn: "Cornribs",
-    beskrivning: "Friterade majskolvsbitar",
-    pris: 67,
-    tillganglig: true,
-  },
-  {
-    id: "side-dirty-fries",
-    kategori: "sides",
-    namn: "Dirty Fries",
-    beskrivning: "Loaded pommes med topping",
-    pris: 87,
-    tillganglig: true,
-  },
-  {
-    id: "side-bacon-loaded-fries",
-    kategori: "sides",
-    namn: "Bacon Loaded Fries",
-    beskrivning: "Pommes med bacon, ost & sås",
-    pris: 87,
-    tillganglig: true,
-  },
-
-  /* ---- ANDRA ALTERNATIV ------------------------------------------------ */
-  {
-    id: "annat-fish-and-chips",
-    kategori: "andra-alternativ",
+    id: "ovrigt-fish-chips",
+    kategori: "ovrigt",
     namn: "Fish & Chips",
-    beskrivning: "Panerad fisk med pommes",
-    pris: 147,
+    beskrivning: "",
+    pris: 110,
     tillganglig: true,
   },
   {
-    id: "annat-ribs",
-    kategori: "andra-alternativ",
-    namn: "Ribs",
-    beskrivning: "Ugnsbakade revben med bbq-sås",
-    pris: 177,
-    tillganglig: true,
-  },
-
-  /* ---- MILKSHAKE: HANDGJORDA SHAKES ------------------------------------ */
-  {
-    id: "milkshake-nutella-dream",
-    kategori: "milkshake",
-    namn: "Nutella Dream",
-    beskrivning: "Handgjord shake med Nutella",
-    pris: 88,
+    id: "ovrigt-flasknoisette",
+    kategori: "ovrigt",
+    namn: "Fläsknoisette",
+    beskrivning: "",
+    pris: 110,
     tillganglig: true,
   },
   {
-    id: "milkshake-oreo-vanilj",
-    kategori: "milkshake",
-    namn: "Oreo Vanilj",
-    beskrivning: "Handgjord shake med Oreo & vanilj",
-    pris: 88,
+    id: "ovrigt-schnitzel",
+    kategori: "ovrigt",
+    namn: "Schnitzel",
+    beskrivning: "",
+    pris: 110,
     tillganglig: true,
   },
   {
-    id: "milkshake-dubai-lyx",
-    kategori: "milkshake",
-    namn: "Dubai Lyx",
-    beskrivning: "Handgjord shake, Dubai-choklad",
-    pris: 88,
-    tillganglig: true,
-  },
-  {
-    id: "milkshake-strawberry-cream",
-    kategori: "milkshake",
-    namn: "Strawberry & Cream",
-    beskrivning: "Handgjord shake med jordgubbe & grädde",
-    pris: 88,
-    tillganglig: true,
-  },
-
-  /* ---- DESSERT: SÖTA AVSLUTNINGAR --------------------------------------- */
-  {
-    id: "dessert-churros-choklad",
-    kategori: "dessert",
-    namn: "Churros & Choklad",
-    beskrivning: "Friterade churros med chokladsås",
-    pris: 77,
-    tillganglig: true,
-  },
-  {
-    id: "dessert-brownie",
-    kategori: "dessert",
-    namn: "Brownie",
-    beskrivning: "Varm brownie med vaniljglass",
-    pris: 87,
-    tillganglig: true,
-  },
-
-  /* ---- BARNMENY: 3 RÄTTER FÖR DE SMÅ ------------------------------------ */
-  {
-    id: "barn-pannkakor",
-    kategori: "barnmeny",
-    namn: "Pannkakor",
-    beskrivning: "3 st med sylt & grädde",
-    pris: 77,
-    tillganglig: true,
-  },
-  {
-    id: "barn-nuggets-tallrik",
-    kategori: "barnmeny",
-    namn: "Nuggets Tallrik",
-    beskrivning: "5 st nuggets & pommes",
-    pris: 87,
-    tillganglig: true,
-  },
-  {
-    id: "barn-smash-burgare",
-    kategori: "barnmeny",
-    namn: "Smash Burgare (90g)",
-    beskrivning: "Ketchup, sallad & tomat med pommes",
-    pris: 97,
+    id: "ovrigt-pommestallrik",
+    kategori: "ovrigt",
+    namn: "Pommestallrik",
+    beskrivning: "",
+    pris: 30,
     tillganglig: true,
   },
 ];
@@ -612,7 +415,6 @@ export const proteinval = [
   "Gyros",
   "Kyckling",
   "Falafel",
-  "Halloumi",
 ] as const;
 
 export type Protein = (typeof proteinval)[number];
@@ -645,13 +447,17 @@ export interface Tillval {
 /**
  * Fria tillval per kategori - till skillnad från sideval/tillbehör är de
  * här inte ett antingen-eller: gästen kan bocka för valfritt antal, även
- * inget alls. Just nu bara pizza: glutenfri botten och veganost.
+ * inget alls. Just nu bara pizza (alla tre klasser): glutenfri botten och veganost.
  */
+const pizzaTillval: Tillval[] = [
+  { id: "pizza-glutenfri-botten", namn: "Glutenfri botten", prisTillagg: 40 },
+  { id: "pizza-veganost", namn: "Veganost", prisTillagg: 30 },
+];
+
 export const kategoriTillval: Partial<Record<Kategori, Tillval[]>> = {
-  pizza: [
-    { id: "pizza-glutenfri-botten", namn: "Glutenfri botten", prisTillagg: 40 },
-    { id: "pizza-veganost", namn: "Veganost", prisTillagg: 30 },
-  ],
+  "pizza-klass-1": pizzaTillval,
+  "pizza-klass-2": pizzaTillval,
+  "pizza-klass-3": pizzaTillval,
 };
 
 export function tillvalIKategori(kategori: Kategori): Tillval[] {

@@ -146,44 +146,12 @@ Allt ligger i **`src/data/menu-data.ts`**. Ingen annan fil behöver röras.
 Priserna slår igenom överallt samtidigt: menyn, varukorgen, serverns
 kontrollräkning, kvittot och köksskärmen.
 
-### Rätter som väntar på pris
+### Menyn
 
-Menyn är inlagd efter det tryckta underlaget. Tio rätter saknar pris där och
-har därför `pris: null`:
-
-- **Smash Burgare** (8 st): Joe's Original, Smokey West, Bacon Blvd,
-  Crispy Bird, Black Gold, Firebird, Hot Shot, Green Light
-- **Andra alternativ** (2 st): Fish & Chips, Ribs
-
-De syns på menyn men går inte att beställa. Fyll i priserna så släpps de in
-automatiskt.
-
-### Ringläge eller onlinebeställning
-
-En enda rad styr om gäster beställer på sajten eller ringer in:
-`bestallning.aktiv` i `src/data/restaurang.ts`.
-
-- `false` = **ringläge** (så står det nu). Menyn syns, men det går inte att
-  lägga något i varukorgen eller betala. "Beställ nu" visar telefonnumret,
-  och numret finns i sidhuvudet och längst ned på menyn. Servern avvisar
-  alla ordrar. Texterna om betalning är utbytta i villkor och sidfot.
-- `true` = onlinebeställning med betalning via Stripe, som tidigare.
-
-All kod för kassa, Stripe, kvitton och köksskärm är kvar, så att byta tillbaka
-är en ändring på den raden. Köksskärmen får inga onlineordrar i ringläget.
-
-### Sökbarhet på Google
-
-Sajten är öppen för sökmotorer. `src/app/robots.ts` och `src/app/sitemap.ts`
-genererar `robots.txt` och `sitemap.xml` från `NEXT_PUBLIC_SITE_URL` - den
-måste vara den adress ni vill synas på, med `https://` och utan avslutande
-snedstreck (till exempel `https://joesbar.se`). Startsidan bär strukturerad
-data (`src/lib/strukturerad-data.ts`) med adress, telefon och öppettider,
-hämtade från `restaurang.ts`, så en ändrad öppettid följer med automatiskt.
-
-Kassa, betalning, orderstatus och köksskärmen är `noindex` och syns inte i
-sökresultat. Efter en driftsättning: verifiera sajten i Google Search Console,
-skicka in `/sitemap.xml` och skapa eller gör anspråk på Google Företagsprofil.
+Menyn följer den tryckta menyn: pizza klass 1 (60 kr), klass 2 (80 kr) och
+klass 3 (100 kr) med de tryckta numren, kebabrätter, och övrigt. Allt ligger i
+`src/data/menu-data.ts`. Smash-burgare, sides, tillbehör, milkshake, dessert och
+barnmeny är borttagna ur menyn; de finns kvar i git-historiken.
 
 ---
 

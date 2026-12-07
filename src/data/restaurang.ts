@@ -102,5 +102,5 @@ export const bestallning = {
 
 /** Beskrivningen som sökmotorer och delade länkar visar. Följer ringläget. */
 export const sokbeskrivning = bestallning.aktiv
-  ? "Pizza, smash burgare, kebab och sides i Järna. Beställ och betala online, hämta när det är klart."
-  : `Pizza, smash burgare, kebab och sides i Järna. Ring ${restaurang.telefon} och beställ, hämta när det är klart.`;
+  ? "Pizza, kebab och grill i Järna. Beställ och betala online, hämta när det är klart."
+  : `Pizza, kebab och grill i Järna. Ring ${restaurang.telefon} och beställ, hämta när det är klart.`;

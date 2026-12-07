@@ -20,8 +20,7 @@ export function Footer() {
         <div>
           <Logotyp className="text-2xl" />
           <p className="mt-3 text-sm text-jb-dampad">
-            {restaurang.tagline} i {restaurang.ort}. Pizza, smash burgare,
-            kebab och sides.
+            {restaurang.tagline} i {restaurang.ort}. Pizzeria, kebab och grill.
           </p>
           {restaurang.orgnr ? (
             <p className="mt-4 text-xs text-jb-dampad">

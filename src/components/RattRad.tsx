@@ -36,11 +36,17 @@ export function RattRad({ ratt }: { ratt: MenuItem }) {
       <li className="flex items-baseline gap-3 border-b border-jb-linje-svag py-4 last:border-b-0">
         <span className="min-w-0 flex-1">
           <span className="jb-display block text-lg text-jb-text">
-            {ratt.namn}
+            {ratt.nummer ? (
+              <span className="mr-2.5 tabular-nums text-jb-rosa">
+                {ratt.nummer}
+              </span>
+            ) : null}{ratt.namn}
           </span>
-          <span className="mt-0.5 block text-sm text-jb-dampad">
-            {ratt.beskrivning}
-          </span>
+          {ratt.beskrivning ? (
+            <span className="mt-0.5 block text-sm text-jb-dampad">
+              {ratt.beskrivning}
+            </span>
+          ) : null}
         </span>
         <span aria-hidden className="jb-ledare hidden h-px flex-1 sm:block" />
         <span className="shrink-0 text-right">
@@ -70,11 +76,17 @@ export function RattRad({ ratt }: { ratt: MenuItem }) {
       >
         <span className="min-w-0 flex-1">
           <span className="jb-display block text-lg text-jb-text group-enabled:group-hover:text-jb-rosa">
-            {ratt.namn}
+            {ratt.nummer ? (
+              <span className="mr-2.5 tabular-nums text-jb-rosa">
+                {ratt.nummer}
+              </span>
+            ) : null}{ratt.namn}
           </span>
-          <span className="mt-0.5 block text-sm text-jb-dampad">
-            {ratt.beskrivning}
-          </span>
+          {ratt.beskrivning ? (
+            <span className="mt-0.5 block text-sm text-jb-dampad">
+              {ratt.beskrivning}
+            </span>
+          ) : null}
         </span>
 
         <span aria-hidden className="jb-ledare hidden h-px flex-1 sm:block" />
@@ -215,7 +227,9 @@ function BestallDialog({
             <h2 id="bestall-rubrik" className="jb-display text-2xl">
               {ratt.namn}
             </h2>
-            <p className="mt-1 text-sm text-jb-dampad">{ratt.beskrivning}</p>
+            {ratt.beskrivning ? (
+              <p className="mt-1 text-sm text-jb-dampad">{ratt.beskrivning}</p>
+            ) : null}
           </div>
           <button
             type="button"

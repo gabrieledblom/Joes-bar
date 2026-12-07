@@ -22,7 +22,7 @@ const giltigOrder = {
   typ: "avhamtning",
   bordsnummer: null,
   notering: "",
-  rader: [{ rattId: "pizza-the-classic", antal: 1 }],
+  rader: [{ rattId: "pizza-margaritha", antal: 1 }],
 };
 
 describe("ringläge", () => {

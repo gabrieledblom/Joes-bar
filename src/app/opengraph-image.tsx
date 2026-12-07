@@ -45,8 +45,8 @@ export default function OpenGraphBild() {
           }}
         >
           {bestallning.aktiv
-            ? "Pizza · Smash burgare · Kebab · Beställ online"
-            : `Pizza · Smash burgare · Kebab · Ring ${restaurang.telefon}`}
+            ? "Pizzeria · Kebab · Grill · Beställ online"
+            : `Pizzeria · Kebab · Grill · Ring ${restaurang.telefon}`}
         </div>
       </div>
     ),

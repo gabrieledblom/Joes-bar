@@ -126,7 +126,7 @@ export default function Villkorssida() {
                       ? "Pris kommer snart"
                       : lagst === hogst
                         ? // Alla rätter i kategorin kostar lika mycket (t.ex.
-                          // Smash Burgare) - "147 kr - 147 kr" är förvirrande.
+                          // Pizza klass 1) - "60 kr - 60 kr" är förvirrande.
                           formateraPris(lagst)
                         : `${formateraPris(lagst)} - ${formateraPris(hogst as number)}`}
                   </span>
